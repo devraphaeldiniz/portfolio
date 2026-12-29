@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Pagina } from "@/components/movimento/pagina";
 import { projectsData } from "@/lib/projects";
 import { ArrowLeft, ExternalLink, CheckCircle2, ShieldAlert, Cpu, Code, Images } from "lucide-react";
 
@@ -48,6 +49,7 @@ export default async function ProjectPage({
   }
 
   return (
+    <Pagina>
     <main className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-blue-500 selection:text-white py-16 px-6">
       <div className="max-w-4xl mx-auto space-y-12">
         {/* Navegação Voltar */}
@@ -59,7 +61,7 @@ export default async function ProjectPage({
         </Link>
 
         {/* Cabeçalho */}
-        <header className="space-y-4 border-b border-slate-800 pb-8">
+        <header className="entra space-y-4 border-b border-slate-800 pb-8">
           <span className="text-xs font-semibold uppercase tracking-wider text-blue-400">
             {project.category}
           </span>
@@ -119,12 +121,13 @@ export default async function ProjectPage({
         {/* Galeria */}
         {project.gallery && project.gallery.length > 0 && (
           <section id="galeria" className="space-y-6 scroll-mt-8">
-            <h2 className="text-2xl font-bold text-white flex items-center gap-2">
+            <h2 data-revela="" className="text-2xl font-bold text-white flex items-center gap-2">
               <Images className="w-6 h-6 text-blue-500" /> A aplicação por dentro
             </h2>
             <div className="grid gap-6 sm:grid-cols-2">
               {project.gallery.map((img, idx) => (
                 <figure
+                  data-revela="imagem"
                   key={img.src}
                   className={`overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/60 ${idx === 0 ? "sm:col-span-2" : ""}`}
                 >
@@ -147,14 +150,14 @@ export default async function ProjectPage({
 
         {/* Destaques Técnicos */}
         <section className="space-y-6">
-          <h2 className="text-2xl font-bold text-white flex items-center gap-2">
+          <h2 data-revela="" className="text-2xl font-bold text-white flex items-center gap-2">
             <CheckCircle2 className="w-6 h-6 text-blue-500" /> Destaques de Engenharia
           </h2>
           <div className="grid gap-3">
             {project.highlights.map((item, idx) => (
               <div 
                 key={idx} 
-                className="p-4 rounded-xl bg-slate-900/60 border border-slate-800/80 text-sm text-slate-300 flex items-start gap-3"
+                data-revela="" className="p-4 rounded-xl bg-slate-900/60 border border-slate-800/80 text-sm text-slate-300 flex items-start gap-3"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-blue-400 mt-2 shrink-0" />
                 <span>{item}</span>
@@ -165,7 +168,7 @@ export default async function ProjectPage({
 
         {/* Diagrama e Arquitetura */}
         <section className="space-y-6">
-          <h2 className="text-2xl font-bold text-white flex items-center gap-2">
+          <h2 data-revela="" className="text-2xl font-bold text-white flex items-center gap-2">
             <Cpu className="w-6 h-6 text-blue-500" /> Fluxo de Arquitetura
           </h2>
           <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 overflow-x-auto">
@@ -184,7 +187,7 @@ export default async function ProjectPage({
 
         {/* Snippet de Código */}
         <section className="space-y-6">
-          <h2 className="text-2xl font-bold text-white flex items-center gap-2">
+          <h2 data-revela="" className="text-2xl font-bold text-white flex items-center gap-2">
             <Code className="w-6 h-6 text-blue-500" /> Implementação em Código
           </h2>
           <div className="rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden">
@@ -202,12 +205,12 @@ export default async function ProjectPage({
 
         {/* Desafios e Soluções */}
         <section className="space-y-6">
-          <h2 className="text-2xl font-bold text-white flex items-center gap-2">
+          <h2 data-revela="" className="text-2xl font-bold text-white flex items-center gap-2">
             <ShieldAlert className="w-6 h-6 text-blue-500" /> Desafios Técnicos Resolvidos
           </h2>
           <div className="space-y-4">
             {project.challenges.map((c, idx) => (
-              <div key={idx} className="p-6 rounded-2xl bg-slate-900/40 border border-slate-800/80 space-y-3">
+              <div key={idx} data-revela="" className="p-6 rounded-2xl bg-slate-900/40 border border-slate-800/80 space-y-3">
                 <h3 className="text-sm font-semibold text-red-400">Desafio:</h3>
                 <p className="text-sm text-slate-300">{c.problem}</p>
                 <h3 className="text-sm font-semibold text-emerald-400 pt-2">Resolução Implementada:</h3>
@@ -231,5 +234,6 @@ export default async function ProjectPage({
         </div>
       </div>
     </main>
+    </Pagina>
   );
 }

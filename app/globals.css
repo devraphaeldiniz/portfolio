@@ -128,3 +128,178 @@
     @apply font-sans;
   }
 }
+
+/* Movimento do site. Tudo fica dentro de "no-preference": quem pede menos animação no aparelho vê a página parada. */
+:root {
+  --curva: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.palavra {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.12em;
+  vertical-align: bottom;
+}
+
+.palavra > span {
+  display: inline-block;
+}
+
+/* Célula de planilha selecionada, com a alça no canto */
+.celula {
+  position: relative;
+  display: inline-block;
+}
+
+.celula::before,
+.celula::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.celula::before {
+  inset: 0.02em -0.08em -0.06em;
+  border: 3px solid #0f6b3f;
+  background: rgb(15 107 63 / 0.08);
+}
+
+.celula::after {
+  right: calc(-0.08em - 4px);
+  bottom: calc(-0.06em - 4px);
+  width: 11px;
+  height: 11px;
+  border: 2px solid #eaf3ed;
+  background: #0f6b3f;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .palavra > span {
+    animation: palavra-sobe 0.8s var(--curva) calc(var(--i) * 45ms) backwards;
+  }
+
+  .celula::before {
+    animation: varre 0.5s var(--curva) 0.85s backwards;
+  }
+
+  .celula::after {
+    animation: aparece 0.2s ease-out 1.25s backwards;
+  }
+
+  .entra {
+    animation: sobe 0.8s var(--curva) calc(0.25s + var(--i, 0) * 110ms) backwards;
+  }
+
+  [data-revela][data-estado="espera"] {
+    opacity: 0;
+  }
+
+  [data-revela][data-estado="entra"] {
+    animation: sobe 0.75s var(--curva) calc(var(--i, 0) * 90ms) backwards;
+  }
+
+  [data-revela="linha"][data-estado="entra"] {
+    animation-name: varre;
+    animation-duration: 0.9s;
+  }
+
+  [data-revela="imagem"][data-estado="entra"] {
+    animation-name: abre;
+    animation-duration: 1s;
+  }
+
+  [data-revela="imagem"][data-estado="entra"] img {
+    animation: assenta 1.4s var(--curva) calc(var(--i, 0) * 90ms) backwards;
+  }
+
+  .topo {
+    transition: translate 0.35s var(--curva);
+  }
+
+  :root[data-topo-recolhido] .topo:not(:focus-within) {
+    translate: 0 -100%;
+  }
+
+  .pergunta {
+    interpolate-size: allow-keywords;
+  }
+
+  .pergunta::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 0.35s var(--curva),
+      content-visibility 0.35s allow-discrete;
+  }
+
+  .pergunta[open]::details-content {
+    height: auto;
+  }
+}
+
+@keyframes palavra-sobe {
+  from { translate: 0 115%; }
+}
+
+@keyframes sobe {
+  from { opacity: 0; translate: 0 24px; }
+}
+
+@keyframes aparece {
+  from { opacity: 0; }
+}
+
+@keyframes varre {
+  from { clip-path: inset(-4px 100% -4px -4px); }
+  to { clip-path: inset(-4px -4px -4px -4px); }
+}
+
+@keyframes abre {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes assenta {
+  from { scale: 1.14; }
+}
+
+@keyframes some {
+  to { opacity: 0; }
+}
+
+/* Troca de página */
+.topo {
+  view-transition-name: topo;
+}
+
+::view-transition-group(topo) {
+  z-index: 2;
+}
+
+::view-transition-old(.pagina) {
+  animation: some 0.16s ease-in both;
+}
+
+::view-transition-new(.pagina) {
+  animation: sobe 0.45s var(--curva) 0.1s both;
+}
+
+::view-transition-old(.cortina) {
+  animation: some 0.01s linear 0.7s both;
+}
+
+::view-transition-new(.cortina) {
+  animation: abre 0.7s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  html {
+    scroll-behavior: auto !important;
+  }
+}
