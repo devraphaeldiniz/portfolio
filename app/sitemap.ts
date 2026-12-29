@@ -1,16 +1,13 @@
 import type { MetadataRoute } from "next";
+import { cidades, servicos, siteUrl } from "@/lib/comercial";
 import { projectsData } from "@/lib/projects";
-
-const siteUrl = "https://www.devraphaeldiniz.com.br";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    { url: siteUrl, lastModified: new Date(), changeFrequency: "monthly", priority: 1 },
-    ...projectsData.map((project) => ({
-      url: `${siteUrl}/projetos/${project.slug}`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    })),
+    { url: siteUrl },
+    ...servicos.map((s) => ({ url: `${siteUrl}/servicos/${s.slug}` })),
+    ...cidades.map((c) => ({ url: `${siteUrl}/atendimento/${c.slug}` })),
+    { url: `${siteUrl}/portfolio` },
+    ...projectsData.map((project) => ({ url: `${siteUrl}/projetos/${project.slug}` })),
   ];
 }

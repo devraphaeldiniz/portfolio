@@ -19,37 +19,20 @@ const geistMono = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.devraphaeldiniz.com.br"),
   title: {
-    default: "Raphael Diniz | Desenvolvedor Backend/Fullstack",
+    default: "Desenvolvedor de sistemas e sites em BH | Raphael Diniz",
     template: "%s | Raphael Diniz",
   },
   description:
-    "Portfólio de Raphael Diniz, desenvolvedor backend/fullstack com Node.js, TypeScript e PostgreSQL. Criador do AstaCar, plataforma de aluguel de carros no ar.",
-  keywords: [
-    "Raphael Diniz",
-    "desenvolvedor backend júnior",
-    "Node.js",
-    "Next.js",
-    "TypeScript",
-    "PostgreSQL",
-    "arquitetura de software",
-  ],
+    "Sistemas sob medida, automação e sites para empresas de Belo Horizonte, Nova Lima e Sete Lagoas. Você fala direto com o desenvolvedor.",
   authors: [{ name: "Raphael Diniz", url: "https://github.com/devraphaeldiniz" }],
   creator: "Raphael Diniz",
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "pt_BR",
     url: "https://www.devraphaeldiniz.com.br",
     siteName: "Raphael Diniz",
-    title: "Raphael Diniz | Desenvolvedor Backend/Fullstack",
-    description:
-      "Portfólio de Raphael Diniz, desenvolvedor backend/fullstack com Node.js, TypeScript e PostgreSQL. Criador do AstaCar, plataforma de aluguel de carros no ar.",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Raphael Diniz | Desenvolvedor Backend/Fullstack",
-    description: "Portfólio de Raphael Diniz, desenvolvedor backend/fullstack. Criador do AstaCar, plataforma de aluguel de carros no ar.",
-  },
+  twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },
   icons: { icon: "/favicon.ico" },
 };

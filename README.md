@@ -1,9 +1,10 @@
 # Portfólio · Raphael Diniz
 
-Site pessoal publicado em **[devraphaeldiniz.com.br](https://www.devraphaeldiniz.com.br)**. Reúne meus projetos de backend e fullstack, com uma página de estudo de caso para cada um (arquitetura, trecho de código, desafios e links para o repositório e a demo).
+Site pessoal publicado em **[devraphaeldiniz.com.br](https://www.devraphaeldiniz.com.br)**. A página inicial apresenta meus serviços para empresas de Belo Horizonte e região. O portfólio técnico fica em `/portfolio`, com uma página de estudo de caso para cada um (arquitetura, trecho de código, desafios e links para o repositório e a demo).
 
 ## O que tem no site
 
+- **Serviços e cidades**: página inicial, 4 páginas de serviço e 3 de atendimento (Belo Horizonte, Nova Lima e Sete Lagoas), com textos em `lib/comercial.ts`.
 - **AstaCar em destaque**: locadora de veículos no ar ([demo](https://rentalcar-eight.vercel.app) · [código](https://github.com/devraphaeldiniz/rentalcar)), com métricas de testes, Lighthouse e segurança.
 - **Projetos**: Nexus Shop, E-commerce Backend com Supabase, Fintech Core Engine, Gerador de Planos de Aula com IA, WhatsApp Disparador e Jitterbit Orders API.
 - **Experiência e Sobre mim**: a transição de compras e logística para o desenvolvimento.
@@ -29,13 +30,19 @@ Site pessoal publicado em **[devraphaeldiniz.com.br](https://www.devraphaeldiniz
 
 ```
 app/
-  page.tsx                 página inicial
+  page.tsx                 página inicial (serviços)
+  portfolio/page.tsx       portfólio técnico
+  servicos/[slug]/page.tsx página de cada serviço
+  atendimento/[cidade]/    página de cada cidade
   projetos/[slug]/page.tsx estudo de caso de cada projeto
   fonts/                   fontes Geist (self-hosted)
   sitemap.ts, robots.ts, opengraph-image.tsx
 components/
+  comercial/               estrutura, exemplos e comparador de propostas
+  portfolio-page.tsx       conteúdo do portfólio
   astacar-spotlight.tsx    destaque do projeto principal
 lib/
+  comercial.ts             textos dos serviços e das cidades
   projects.ts              dados dos projetos
 ```
 
