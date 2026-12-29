@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Pagina } from "@/components/movimento/pagina";
+import { areaAtiva } from "@/lib/cliente/config";
 import { cidades, email, nomeEmpresa, servicos, whatsapp } from "@/lib/comercial";
 
 export function BotaoWhatsapp({ mensagem, children, claro = false }: { mensagem: string; children: ReactNode; claro?: boolean }) {
@@ -37,6 +38,7 @@ export function Estrutura({ children, mensagem }: { children: ReactNode; mensage
             <Link href="/#exemplos" className={`${linkMenu} hidden md:inline`}>Exemplos</Link>
             <Link href="/#regiao" className={`${linkMenu} hidden md:inline`}>Onde atendo</Link>
             <Link href="/portfolio" transitionTypes={["cortina"]} className={linkMenu}>Portfólio</Link>
+            {areaAtiva && <Link href="/cliente" prefetch={false} className={`${linkMenu} hidden md:inline`}>Área do cliente</Link>}
             <a href={whatsapp(mensagem)} target="_blank" rel="noreferrer" className="rounded-md bg-[#0f6b3f] px-4 py-2 font-semibold text-white hover:bg-[#0b5431] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0f6b3f]">
               WhatsApp
             </a>
@@ -83,6 +85,7 @@ export function Estrutura({ children, mensagem }: { children: ReactNode; mensage
             <p className="font-semibold text-white">{nomeEmpresa}</p>
             <ul className="mt-2">
               <li><Link href="/portfolio" transitionTypes={["cortina"]} className="inline-block py-1.5 hover:text-white">Portfólio e currículo</Link></li>
+              {areaAtiva && <li><Link href="/cliente" prefetch={false} className="inline-block py-1.5 hover:text-white">Área do cliente</Link></li>}
               <li><a href="https://linkedin.com/in/devraphaeldiniz" target="_blank" rel="noreferrer" className="inline-block py-1.5 hover:text-white">LinkedIn</a></li>
               <li><a href="https://github.com/devraphaeldiniz" target="_blank" rel="noreferrer" className="inline-block py-1.5 hover:text-white">GitHub</a></li>
             </ul>
