@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "Raphael Diniz, desenvolvedor de sistemas e sites em Belo Horizonte";
+export const alt = "Raphael Diniz Consultoria de Software, em Belo Horizonte e região";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -28,7 +28,7 @@ export default async function Image() {
             marginBottom: 20,
           }}
         >
-          Raphael Diniz, desenvolvedor
+          Raphael Diniz Consultoria de Software
         </div>
         <div
           style={{

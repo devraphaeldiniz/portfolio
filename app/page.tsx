@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Comparador } from "@/components/comercial/comparador";
 import { BotaoWhatsapp, Estrutura, Perguntas } from "@/components/comercial/estrutura";
 import { CartaoExemplo } from "@/components/comercial/exemplo";
-import { cidades, email, exemplos, servicos, siteUrl } from "@/lib/comercial";
+import { cidades, email, exemplos, nomeEmpresa, servicos, siteUrl } from "@/lib/comercial";
 
 const mensagem = "Olá Raphael, vi seu site e quero conversar sobre um projeto para a minha empresa.";
 
@@ -32,7 +32,7 @@ const dados = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "@id": `${siteUrl}/#servico`,
-  name: "Raphael Diniz, desenvolvedor de sistemas e sites",
+  name: nomeEmpresa,
   url: siteUrl,
   image: `${siteUrl}/opengraph-image`,
   telephone: "+55 31 97161-1211",

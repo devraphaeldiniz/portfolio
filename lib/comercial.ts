@@ -1,4 +1,5 @@
 export const siteUrl = "https://www.devraphaeldiniz.com.br";
+export const nomeEmpresa = "Raphael Diniz Consultoria de Software";
 export const email = "devraphaeldiniz@gmail.com";
 
 export function whatsapp(mensagem: string) {
