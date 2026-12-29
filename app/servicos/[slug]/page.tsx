@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BotaoWhatsapp, Estrutura, Perguntas } from "@/components/comercial/estrutura";
 import { CartaoExemplo } from "@/components/comercial/exemplo";
-import { cidades, exemplos, nomeEmpresa, servicos, siteUrl } from "@/lib/comercial";
+import { areaAtendida, exemplos, nomeEmpresa, servicos, siteUrl } from "@/lib/comercial";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -39,7 +39,7 @@ export default async function Page({ params }: Props) {
     description: s.descricao,
     url: `${siteUrl}/servicos/${s.slug}`,
     provider: { "@id": `${siteUrl}/#servico` },
-    areaServed: cidades.map((c) => ({ "@type": "City", name: `${c.nome}, MG` })),
+    areaServed: areaAtendida,
   };
 
   return (

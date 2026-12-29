@@ -3,14 +3,14 @@ import Link from "next/link";
 import { Comparador } from "@/components/comercial/comparador";
 import { BotaoWhatsapp, Estrutura, Perguntas } from "@/components/comercial/estrutura";
 import { CartaoExemplo } from "@/components/comercial/exemplo";
-import { cidades, email, exemplos, nomeEmpresa, servicos, siteUrl } from "@/lib/comercial";
+import { areaAtendida, cidades, email, exemplos, nomeEmpresa, servicos, siteUrl } from "@/lib/comercial";
 
 const mensagem = "Olá Raphael, vi seu site e quero conversar sobre um projeto para a minha empresa.";
 
 export const metadata: Metadata = {
   title: { absolute: "Desenvolvedor de sistemas e sites em BH | Raphael Diniz" },
   description:
-    "Sistemas sob medida, automação e sites para empresas de Belo Horizonte, Nova Lima e Sete Lagoas. Você fala direto com o desenvolvedor.",
+    "Sistemas sob medida, automação e sites para empresas de Belo Horizonte e região, e a distância para todo o Brasil. Você fala direto com o desenvolvedor.",
   alternates: { canonical: "/" },
 };
 
@@ -23,7 +23,7 @@ const passos = [
 
 const perguntas = [
   { p: "Quanto custa?", r: "Depende do tamanho do trabalho. Depois da primeira conversa, eu mando o valor por escrito, com o que está incluído. Se der para começar menor e gastar menos, eu digo." },
-  { p: "Você atende fora de Belo Horizonte?", r: "Sim. Atendo Nova Lima, Sete Lagoas e outras cidades da região, e trabalho a distância para o resto do Brasil." },
+  { p: "Você atende fora de Belo Horizonte?", r: "Sim. Atendo a região metropolitana, Sete Lagoas e cidades próximas, com visita combinada quando ajuda. Para o resto do Brasil, trabalho a distância, por WhatsApp e vídeo." },
   { p: "Quem faz o trabalho?", r: "Eu. Você fala direto com quem escreve o código, do começo ao fim. Uso inteligência artificial como apoio e reviso e testo o que entrego." },
   { p: "E depois que ficar pronto?", r: "A proposta diz o que está incluído após a entrega. Mudanças novas são combinadas à parte, com valor aprovado antes." },
 ];
@@ -38,7 +38,7 @@ const dados = {
   telephone: "+55 31 97161-1211",
   email,
   address: { "@type": "PostalAddress", addressLocality: "Vespasiano", addressRegion: "MG", addressCountry: "BR" },
-  areaServed: cidades.map((c) => ({ "@type": "City", name: `${c.nome}, MG` })),
+  areaServed: areaAtendida,
   founder: { "@type": "Person", name: "Raphael Diniz", jobTitle: "Desenvolvedor full stack", url: `${siteUrl}/portfolio` },
   sameAs: ["https://www.linkedin.com/in/devraphaeldiniz", "https://github.com/devraphaeldiniz"],
   hasOfferCatalog: {
@@ -63,7 +63,7 @@ export default function Home() {
               Troque a planilha por um sistema feito para a sua empresa.
             </h1>
             <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-[#3d5046]">
-              Desenvolvo sistemas, automações e sites para empresas de Belo Horizonte, Nova Lima e Sete Lagoas. Antes de programar, fui comprador: sei o que é cotar, cobrar e aprovar na mão.
+              Desenvolvo sistemas, automações e sites para empresas de Belo Horizonte e região, e a distância para todo o Brasil. Antes de programar, fui comprador: sei o que é cotar, cobrar e aprovar na mão.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
               <BotaoWhatsapp mensagem={mensagem}>Chamar no WhatsApp</BotaoWhatsapp>
@@ -133,7 +133,7 @@ export default function Home() {
 
       <section id="regiao" className={`${secao} scroll-mt-16 py-16 lg:py-24`}>
         <h2 className={tituloSecao}>Onde atendo</h2>
-        <p className="mt-4 max-w-[62ch] text-lg leading-relaxed text-[#3d5046]">Estou em Vespasiano, entre Belo Horizonte e Sete Lagoas. Começamos por WhatsApp ou vídeo.</p>
+        <p className="mt-4 max-w-[62ch] text-lg leading-relaxed text-[#3d5046]">Estou em Vespasiano, na região metropolitana de Belo Horizonte. Posso visitar empresas de Contagem, Betim, Santa Luzia, Lagoa Santa e outras cidades próximas quando ajuda a entender o trabalho. Para o resto do Brasil, atendo a distância, por WhatsApp ou vídeo.</p>
         <ul className="mt-10 grid gap-8 md:grid-cols-3">
           {cidades.map((c) => (
             <li key={c.slug}>
