@@ -52,10 +52,10 @@ export default async function ProjectPage({
       <div className="max-w-4xl mx-auto space-y-12">
         {/* Navegação Voltar */}
         <Link 
-          href="/" 
+          href="/portfolio"
           className="inline-flex items-center gap-2 text-sm font-medium text-slate-400 hover:text-white transition-colors"
         >
-          <ArrowLeft className="w-4 h-4" /> Voltar para o início
+          <ArrowLeft className="w-4 h-4" /> Voltar para o portfólio
         </Link>
 
         {/* Cabeçalho */}

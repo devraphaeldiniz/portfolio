@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "Raphael Diniz | Software Developer";
+export const alt = "Raphael Diniz, desenvolvedor de sistemas e sites em Belo Horizonte";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -10,7 +10,7 @@ export default async function Image() {
     (
       <div
         style={{
-          background: "#020617",
+          background: "#0f3d27",
           width: "100%",
           height: "100%",
           display: "flex",
@@ -24,13 +24,11 @@ export default async function Image() {
           style={{
             fontSize: 24,
             fontWeight: 600,
-            color: "#38bdf8",
-            letterSpacing: "0.05em",
-            textTransform: "uppercase",
+            color: "#9fdcb8",
             marginBottom: 20,
           }}
         >
-          Desenvolvedor Full Stack
+          Raphael Diniz, desenvolvedor
         </div>
         <div
           style={{
@@ -41,17 +39,17 @@ export default async function Image() {
             lineHeight: 1.1,
           }}
         >
-          Raphael Diniz
+          Troque a planilha por um sistema feito para a sua empresa
         </div>
         <div
           style={{
             fontSize: 28,
-            color: "#94a3b8",
+            color: "#cfe5d8",
             maxWidth: 900,
             lineHeight: 1.4,
           }}
         >
-          Next.js • TypeScript • PostgreSQL & Supabase • Workers & Filas • Segurança de Dados
+          Sistemas, automação e sites para empresas de Belo Horizonte, Nova Lima e Sete Lagoas
         </div>
       </div>
     ),
