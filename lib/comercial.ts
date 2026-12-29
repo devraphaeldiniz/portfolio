@@ -58,7 +58,7 @@ export const servicos: Servico[] = [
     resumo: "Compras, estoque, pedidos, agenda ou aprovação em um lugar só, do jeito que a sua empresa trabalha.",
     titulo: "Sistemas sob medida em Belo Horizonte e região",
     descricao:
-      "Desenvolvimento de sistemas sob medida para empresas de Belo Horizonte, Nova Lima e Sete Lagoas: compras, estoque, pedidos, agenda e aprovações.",
+      "Sistemas sob medida para empresas de Belo Horizonte e região, e a distância para todo o Brasil: compras, estoque, pedidos, agenda e aprovações.",
     h1: "Sistemas sob medida para empresas de Belo Horizonte e região",
     lead: "Quando a planilha tem dono, cópia e versão final 2, ela já virou um problema. Eu transformo esse controle em um sistema com login, histórico e regra clara.",
     sinais: [
@@ -87,7 +87,7 @@ export const servicos: Servico[] = [
     resumo: "Ligo o ERP, a planilha, o e-mail e o WhatsApp para o time parar de copiar e colar.",
     titulo: "Automação de processos e integração com ERP em BH",
     descricao:
-      "Automação de tarefas e integração entre ERP, planilhas, e-mail e WhatsApp para empresas de Belo Horizonte, Nova Lima e Sete Lagoas. Experiência com a API do Omie.",
+      "Automação de tarefas e integração entre ERP, planilhas, e-mail e WhatsApp para empresas de Belo Horizonte e região, e a distância para todo o Brasil. Experiência com o Omie.",
     h1: "Automação de processos e integração com ERP em Belo Horizonte e região",
     lead: "Se alguém da sua equipe passa a manhã copiando dado de uma tela para outra, esse trabalho pode ser feito por um programa.",
     sinais: [
@@ -114,10 +114,10 @@ export const servicos: Servico[] = [
     slug: "criacao-de-sites",
     nome: "Sites e lojas virtuais",
     resumo: "Site rápido, que abre bem no celular, já preparado para o Google, e que leva o cliente até o seu WhatsApp.",
-    titulo: "Criação de sites em Belo Horizonte, Nova Lima e Sete Lagoas",
+    titulo: "Criação de sites em Belo Horizonte e região",
     descricao:
-      "Criação de sites e lojas virtuais para empresas de Belo Horizonte, Nova Lima e Sete Lagoas. Site rápido, preparado para o Google e com reserva, pedido ou pagamento.",
-    h1: "Criação de sites para empresas de Belo Horizonte, Nova Lima e Sete Lagoas",
+      "Criação de sites e lojas virtuais para empresas de Belo Horizonte e região, e a distância para todo o Brasil. Site rápido e preparado para o Google.",
+    h1: "Criação de sites para empresas de Belo Horizonte e região",
     lead: "Um site precisa responder três coisas em poucos segundos: o que você faz, onde atende e como falar com você. O resto vem depois.",
     sinais: [
       "O cliente só acha você por indicação",
@@ -145,7 +145,7 @@ export const servicos: Servico[] = [
     resumo: "Confiro se um cliente consegue ver os dados de outro antes de você abrir o sistema para o público.",
     titulo: "Teste de segurança de sistemas e aplicativos em BH",
     descricao:
-      "Teste de segurança para sistemas, sites e aplicativos, inclusive os criados com inteligência artificial. Relatório claro e plano de correção. Belo Horizonte e região.",
+      "Teste de segurança para sistemas, sites e aplicativos, inclusive os criados com inteligência artificial. Relatório claro e plano de correção. Belo Horizonte e todo o Brasil, a distância.",
     h1: "Teste de segurança para sistemas e aplicativos antes de abrir ao público",
     lead: "Seu sistema pode funcionar bem e, mesmo assim, mostrar dado de um cliente para outro. Isso vale ainda mais para o que foi criado rápido, com ajuda de inteligência artificial.",
     sinais: [
@@ -168,6 +168,16 @@ export const servicos: Servico[] = [
       { p: "A correção está incluída?", r: "Ela é orçada à parte, depois do relatório, para você decidir quem corrige." },
     ],
   },
+];
+
+const cidadesAtendidas = [
+  "Belo Horizonte", "Vespasiano", "Nova Lima", "Sete Lagoas", "Contagem", "Betim", "Ribeirão das Neves", "Santa Luzia",
+  "Lagoa Santa", "Pedro Leopoldo", "Matozinhos", "Sabará", "Ibirité", "Brumadinho", "Itabirito",
+];
+
+export const areaAtendida = [
+  ...cidadesAtendidas.map((nome) => ({ "@type": "City", name: `${nome}, MG` })),
+  { "@type": "Country", name: "Brasil" },
 ];
 
 export type Cidade = {

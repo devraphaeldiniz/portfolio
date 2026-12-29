@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: "%s | Raphael Diniz",
   },
   description:
-    "Sistemas sob medida, automação e sites para empresas de Belo Horizonte, Nova Lima e Sete Lagoas. Você fala direto com o desenvolvedor.",
+    "Sistemas sob medida, automação e sites para empresas de Belo Horizonte e região, e a distância para todo o Brasil. Você fala direto com o desenvolvedor.",
   authors: [{ name: "Raphael Diniz", url: "https://github.com/devraphaeldiniz" }],
   creator: "Raphael Diniz",
   openGraph: {

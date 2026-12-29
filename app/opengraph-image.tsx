@@ -49,7 +49,7 @@ export default async function Image() {
             lineHeight: 1.4,
           }}
         >
-          Sistemas, automação e sites para empresas de Belo Horizonte, Nova Lima e Sete Lagoas
+          Sistemas, automação e sites para empresas de Belo Horizonte e região, e a distância para todo o Brasil
         </div>
       </div>
     ),
