@@ -141,13 +141,13 @@ export const servicos: Servico[] = [
   },
   {
     slug: "teste-de-seguranca",
-    nome: "Teste de segurança",
-    resumo: "Confiro se um cliente consegue ver os dados de outro antes de você abrir o sistema para o público.",
-    titulo: "Teste de segurança de sistemas e aplicativos em BH",
+    nome: "Teste de software e segurança",
+    resumo: "Testo sistemas, sites e aplicativos em qualquer linguagem: o que falha, o que trava e se um cliente vê os dados de outro.",
+    titulo: "Teste de software e segurança em BH e todo o Brasil",
     descricao:
-      "Teste de segurança para sistemas, sites e aplicativos, inclusive os criados com inteligência artificial. Relatório claro e plano de correção. Belo Horizonte e todo o Brasil, a distância.",
-    h1: "Teste de segurança para sistemas e aplicativos antes de abrir ao público",
-    lead: "Seu sistema pode funcionar bem e, mesmo assim, mostrar dado de um cliente para outro. Isso vale ainda mais para o que foi criado rápido, com ajuda de inteligência artificial.",
+      "Teste de funcionamento e segurança para sistemas, sites e aplicativos, em qualquer linguagem ou feitos com IA. Relatório claro. BH e todo o Brasil.",
+    h1: "Teste de software e segurança, seja qual for a linguagem",
+    lead: "Seu sistema pode funcionar bem e, mesmo assim, travar no dia mais cheio ou mostrar dado de um cliente para outro. Eu testo como quem usa e como quem tenta burlar, tenha ele sido feito por uma equipe, por uma pessoa ou com inteligência artificial.",
     sinais: [
       "O sistema vai receber dados reais pela primeira vez",
       "Foi feito com ferramenta de inteligência artificial, sem revisão",
@@ -155,6 +155,7 @@ export const servicos: Servico[] = [
       "Ninguém testou o que acontece com muitos registros",
     ],
     entrega: [
+      { titulo: "Funcionamento", texto: "Percorro as telas e os caminhos principais, no computador e no celular, e anoto o que falha." },
       { titulo: "Separação dos dados", texto: "Tento ver, mudar e apagar o que é de outra conta, com autorização e dados fictícios." },
       { titulo: "Entrada e senha", texto: "Confiro login, convite, troca de senha e segunda etapa." },
       { titulo: "Volume", texto: "Vejo como o sistema se comporta com milhares de registros." },
@@ -163,6 +164,7 @@ export const servicos: Servico[] = [
     prova:
       "Em dezembro de 2026, validei um sistema jurídico usado por várias empresas: 29 rotas, permissões de 48 tabelas e mais de 60 tentativas controladas de acesso indevido. O nome do cliente é confidencial.",
     perguntas: [
+      { p: "Precisa ser feito em alguma linguagem específica?", r: "Não. Testo o sistema funcionando, então a linguagem e o jeito como ele foi feito não impedem o trabalho. Antes do valor, eu olho o sistema e digo o que dá para testar." },
       { p: "Você mexe no sistema que está no ar?", r: "Só se houver combinação por escrito. O normal é testar em uma cópia, com dados fictícios." },
       { p: "Isso garante que o sistema é seguro?", r: "Nenhum teste garante isso. Ele reduz o risco e mostra o que corrigir primeiro." },
       { p: "A correção está incluída?", r: "Ela é orçada à parte, depois do relatório, para você decidir quem corrige." },
