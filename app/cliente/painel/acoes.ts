@@ -4,15 +4,25 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import type { Retorno } from "@/components/cliente/formulario";
 import { banco, bancoMestre } from "@/lib/cliente/banco";
-import { centavos, ehId, hoje, situacoes, tiposDocumento } from "@/lib/cliente/formato";
+import { centavos, ehId, hoje, LIMITE_PDF, pdfGrande, situacoes, tiposDocumento } from "@/lib/cliente/formato";
 import { exigirAdmin } from "@/lib/cliente/sessao";
 
-const LIMITE = 4 * 1024 * 1024;
 const naoSalvou: Retorno = { erro: "Não consegui salvar. Tente de novo." };
 
 const texto = (dados: FormData, nome: string) => String(dados.get(nome) ?? "").trim();
-const dataValida = (v: string) => /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v));
 const atualizar = () => revalidatePath("/cliente", "layout");
+
+/** Recusa dias que não existem, como 31 de fevereiro, que o JavaScript empurraria para março. */
+function dataValida(v: string) {
+  const d = new Date(`${v}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === v && v >= "2000-01-01" && v <= "2100-12-31";
+}
+
+/** Confere o começo e o fim que todo PDF tem. Não garante que o conteúdo abra. */
+function pareceUmPdf(conteudo: Buffer) {
+  const fim = conteudo.subarray(-2048).toString("latin1");
+  return /^%PDF-\d\.\d/.test(conteudo.subarray(0, 8).toString("latin1")) && /startxref\s+\d+\s+%%EOF/.test(fim);
+}
 
 export async function criarCliente(_: Retorno, dados: FormData): Promise<Retorno> {
   await exigirAdmin();
@@ -49,9 +59,10 @@ function lerProjeto(dados: FormData) {
 
   if (nome.length < 2 || nome.length > 120) return { erro: "Escreva o nome do projeto." };
   if (resumo.length > 1000) return { erro: "O resumo pode ter até 1.000 letras." };
+  if (escopo.length > 100 || escopo.some((l) => l.length > 300)) return { erro: "O que foi contratado pode ter até 100 linhas, com até 300 letras cada." };
   if (valor_centavos === null) return { erro: "Escreva o valor assim: 1.800,00." };
   if (!Object.hasOwn(situacoes, situacao)) return { erro: "Escolha a situação." };
-  if ((inicio && !dataValida(inicio)) || (previsao && !dataValida(previsao))) return { erro: "Confira as datas." };
+  if ((inicio && !dataValida(inicio)) || (previsao && !dataValida(previsao))) return { erro: "Confira as datas. O dia precisa existir e ficar entre 2000 e 2100." };
   if (inicio && previsao && previsao < inicio) return { erro: "A previsão está antes do início." };
   return { valores: { nome, resumo, escopo, valor_centavos, situacao, inicio: inicio || null, previsao: previsao || null } };
 }
@@ -129,9 +140,9 @@ export async function enviarDocumento(_: Retorno, dados: FormData): Promise<Reto
   if (!Object.hasOwn(tiposDocumento, tipo)) return { erro: "Escolha o tipo do documento." };
   if (titulo.length < 2 || titulo.length > 160) return { erro: "Escreva o nome do documento." };
   if (!(arquivo instanceof File) || !arquivo.size) return { erro: "Escolha o arquivo em PDF." };
-  if (arquivo.size > LIMITE) return { erro: "O PDF passa de 4 MB. Diminua o arquivo e tente de novo." };
+  if (arquivo.size > LIMITE_PDF) return { erro: pdfGrande };
   const conteudo = Buffer.from(await arquivo.arrayBuffer());
-  if (conteudo.subarray(0, 5).toString("latin1") !== "%PDF-") return { erro: "Esse arquivo não é um PDF." };
+  if (!pareceUmPdf(conteudo)) return { erro: "Esse arquivo não é um PDF ou está incompleto." };
 
   const supabase = await banco();
   const caminho = `${projeto_id}/${crypto.randomUUID()}.pdf`;

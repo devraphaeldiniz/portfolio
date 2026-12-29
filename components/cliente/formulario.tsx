@@ -1,6 +1,7 @@
 "use client";
 
-import { startTransition, useActionState, useEffect, useRef, type ReactNode } from "react";
+import { startTransition, useActionState, useEffect, useRef, useState, type ReactNode } from "react";
+import { LIMITE_PDF, pdfGrande } from "@/lib/cliente/formato";
 
 export type Retorno = { erro?: string; ok?: string };
 export type Acao = (anterior: Retorno, dados: FormData) => Promise<Retorno>;
@@ -33,6 +34,7 @@ export function Formulario({
   children?: ReactNode;
 }) {
   const [retorno, enviar, enviando] = useActionState(acao, {});
+  const [aviso, setAviso] = useState("");
   const form = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
@@ -48,15 +50,18 @@ export function Formulario({
         e.preventDefault();
         if (confirmar && !window.confirm(confirmar)) return;
         const dados = new FormData(e.currentTarget);
-        startTransition(() => enviar(dados));
+        // O servidor corta envios maiores antes de poder responder com uma mensagem.
+        const grande = [...dados.values()].some((v) => v instanceof File && v.size > LIMITE_PDF);
+        setAviso(grande ? pdfGrande : "");
+        if (!grande) startTransition(() => enviar(dados));
       }}
     >
       {children}
       <button disabled={enviando} className={`${botoes[tipo]} transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0f6b3f] disabled:opacity-60`}>
         {enviando ? "Aguarde…" : botao}
       </button>
-      <p role="status" className={`text-[0.95rem] font-medium empty:hidden ${retorno.erro ? "text-[#a12b1f]" : "text-[#0f6b3f]"}`}>
-        {retorno.erro ?? retorno.ok}
+      <p role="status" className={`text-[0.95rem] font-medium empty:hidden ${aviso || retorno.erro ? "text-[#a12b1f]" : "text-[#0f6b3f]"}`}>
+        {aviso || (retorno.erro ?? retorno.ok)}
       </p>
     </form>
   );

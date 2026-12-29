@@ -45,7 +45,7 @@ const partes: { titulo: string; itens: string[] }[] = [
   },
   {
     titulo: "Cookies",
-    itens: ["A área do cliente usa só o cookie que mantém você conectado. Ele não serve para propaganda nem acompanha você em outros sites."],
+    itens: ["A área do cliente usa só o cookie que mantém você conectado. Ele não serve para propaganda nem acompanha você em outros sites. A entrada vence depois de 1 dia sem uso e, no máximo, em 7 dias."],
   },
 ];
 

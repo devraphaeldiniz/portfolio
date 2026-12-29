@@ -105,3 +105,29 @@ test("administrador vê tudo; arquivo que não é PDF é recusado", async () => 
   assert.ok((await certo(sessao.admin.from("projetos").select("id").in("id", [projetos.a.id, projetos.b.id]))).length === 2);
   assert.ok((await sessao.admin.storage.from("documentos").upload(`${projetos.a.id}/x.html`, "<script>1</script>", { contentType: "text/html" })).error);
 });
+
+test("sair corta o acesso na hora, mesmo para quem copiou a sessão", async () => {
+  const s = await entrarComo(emails.a);
+  const { data } = await s.auth.getSession();
+  const ler = () => fetch(`${process.env.SUPABASE_URL}/rest/v1/projetos?select=id`, {
+    headers: { apikey: process.env.SUPABASE_PUBLISHABLE_KEY, authorization: `Bearer ${data.session.access_token}` },
+  }).then((r) => r.json());
+  assert.equal((await ler()).length, 1);
+  await s.auth.signOut({ scope: "local" });
+  assert.deepEqual(await ler(), []);
+});
+
+test("ninguém cria senha nem mexe no limite de tentativas pela API", async () => {
+  const s = await entrarComo(emails.a);
+  assert.ok((await s.auth.updateUser({ password: `Teste-${marca}` })).error);
+  assert.ok((await anonimo().auth.signInWithPassword({ email: emails.a, password: `Teste-${marca}` })).error);
+  for (const c of [s, anonimo()]) {
+    assert.ok((await c.rpc("registrar_tentativa", { chaves: ["x"], limites: [1], janela: "1 hour" })).error);
+  }
+});
+
+test("limite de tentativas vale também para pedidos simultâneos", async () => {
+  const pedir = () => certo(mestre.rpc("registrar_tentativa", { chaves: [`teste-${marca}`], limites: [5], janela: "1 hour" }));
+  const respostas = await Promise.all(Array.from({ length: 20 }, pedir));
+  assert.equal(respostas.filter(Boolean).length, 5);
+});

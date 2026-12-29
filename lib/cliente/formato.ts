@@ -13,6 +13,9 @@ export const tiposDocumento = {
   outro: "Outro",
 } as const;
 
+export const LIMITE_PDF = 4 * 1024 * 1024;
+export const pdfGrande = "O PDF passa de 4 MB. Diminua o arquivo e tente de novo.";
+
 export const ehId = (v: unknown): v is string =>
   typeof v === "string" && /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(v);
 

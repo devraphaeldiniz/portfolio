@@ -4,8 +4,12 @@ import { cache } from "react";
 import { banco } from "./banco";
 
 export const usuarioAtual = cache(async () => {
-  const { data } = await (await banco()).auth.getUser();
-  return data.user;
+  const supabase = await banco();
+  const { data } = await supabase.auth.getUser();
+  if (!data.user) return null;
+  const { data: valida, error } = await supabase.rpc("sessao_valida");
+  if (error) throw new Error(`Falha ao conferir a sessão (${error.code}).`);
+  return valida === true ? data.user : null;
 });
 
 export const ehAdmin = cache(async () => {
