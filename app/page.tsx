@@ -281,12 +281,13 @@ export default function Home() {
         {/* Experiência e atuação */}
          <section id="experiencia" className="scroll-mt-20 py-20 space-y-10 border-b border-slate-800">
            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Experiência</h2>
-           <p className="text-slate-300 leading-relaxed max-w-3xl">Comecei do lado da operação, automatizei o meu próprio trabalho e hoje me dedico a construir e manter projetos próprios. A trajetória completa está no LinkedIn.</p>
-           <div className="grid gap-4 md:grid-cols-3">
+           <p className="text-slate-300 leading-relaxed max-w-3xl">Comecei do lado da operação, automatizei o meu próprio trabalho e hoje construo projetos próprios e atendo clientes como freelancer. A trajetória completa está no LinkedIn.</p>
+           <div className="grid gap-4 md:grid-cols-2">
              {[
+               ["Dez 2026", "Freelancer · SaaS jurídico", "Validei a segurança de uma plataforma multiempresa em Next.js e Supabase antes da entrada de dados reais: rotas de servidor, permissões do banco, isolamento entre empresas, login, 2FA e teste de volume, com relatório para uma cliente não técnica."],
                ["2026 · atual", "AstaCar · Projeto autoral", "Plataforma de aluguel de carros no ar na Vercel: Mercado Pago em modo de teste, Hasura, prevenção de overbooking no PostgreSQL e 105 testes de unidade."],
                ["2022 a 2026", "Comprador · Rodoagro", "Único comprador da empresa. Automatizei o fluxo de cotações em JavaScript, integrado à API do ERP Omie, e reduzi em até 25% o custo de algumas máquinas."],
-               ["2020 a 2022", "Coordenador de logística · JM Gestão de Transfer", "Liderança operacional em um dos maiores hubs do Mercado Livre, com foco em prazos, SLAs e eliminação de gargalos."],
+               ["2020 a 2022", "Coordenador de logística · JM Gestão de Transportes", "Liderança operacional em um dos maiores hubs do Mercado Livre, com foco em prazos, SLAs e eliminação de gargalos."],
              ].map(([period, title, text]) => (
                <article key={title} className="rounded-xl border border-slate-800 bg-slate-900/50 p-5"><span className="text-xs font-semibold uppercase tracking-wider text-blue-400">{period}</span><h3 className="mt-2 font-semibold text-white">{title}</h3><p className="mt-2 text-sm leading-relaxed text-slate-300">{text}</p></article>
              ))}
