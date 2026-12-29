@@ -26,9 +26,11 @@ export function FormularioEntrada() {
 
   return (
     <>
-      <p role="status" className="leading-relaxed text-[#3d5046]">
-        Se <strong className="text-[#13231b] [overflow-wrap:anywhere]">{estado.email}</strong> estiver cadastrado, o código chega em instantes. Olhe também a caixa de spam.
-      </p>
+      {!estado.naoEnviado && (
+        <p role="status" className="leading-relaxed text-[#3d5046]">
+          Se <strong className="text-[#13231b] [overflow-wrap:anywhere]">{estado.email}</strong> estiver cadastrado, o código chega em instantes. Olhe também a caixa de spam.
+        </p>
+      )}
       <form action={acao} className="mt-6 space-y-5">
         <input type="hidden" name="email" value={estado.email} />
         <label className="block font-semibold">

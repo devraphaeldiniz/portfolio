@@ -12,6 +12,14 @@ npm run cliente:teste        # tenta atravessar a separação entre clientes
 
 Os scripts em `local/` criam e apagam dados e se recusam a rodar fora do computador. Os códigos de acesso chegam em http://127.0.0.1:54324.
 
+## Regras da entrada
+
+- Pedidos de código: 5 por hora para cada e-mail e 10 por hora para cada origem. Tentativas: 5 em 10 minutos por e-mail e origem, 20 por origem. Ficam em `lib/cliente/limite.ts` e precisam de `SUPABASE_SECRET_KEY`.
+- A sessão vence com 1 dia sem uso (cookie) e em 7 dias no total (banco). Sair corta o acesso na hora.
+- Senha é recusada pelo banco: a entrada é só por código.
+
+As migrações precisam estar no banco antes de publicar o site. Sem elas, ninguém consegue entrar.
+
 ## Publicação
 
 1. `npx supabase@3.8.0 link --project-ref <ref>`

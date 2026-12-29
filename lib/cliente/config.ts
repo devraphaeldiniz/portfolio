@@ -8,3 +8,7 @@ export const opcoesCookie = {
   secure: process.env.NODE_ENV === "production",
   path: "/cliente",
 };
+
+/** Um dia sem uso encerra a sessão neste navegador. O limite total, de 7 dias, fica no banco. */
+export const comPrazo = <T extends { maxAge?: number }>(opcoes: T): T =>
+  opcoes.maxAge ? { ...opcoes, maxAge: 24 * 60 * 60 } : opcoes;
