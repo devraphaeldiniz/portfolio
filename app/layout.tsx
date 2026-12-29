@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Observador } from "@/components/movimento/observador";
 import "./globals.css";
 
 const geistSans = localFont({
@@ -43,8 +44,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" className={`${geistSans.variable} ${geistMono.variable} scroll-smooth`}>
-      <body className="antialiased">{children}</body>
+    <html lang="pt-BR" data-scroll-behavior="smooth" className={`${geistSans.variable} ${geistMono.variable} scroll-smooth`}>
+      <body className="antialiased"><Observador />{children}</body>
     </html>
   );
 }

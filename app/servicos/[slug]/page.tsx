@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { CSSProperties } from "react";
 import { BotaoWhatsapp, Estrutura, Perguntas } from "@/components/comercial/estrutura";
 import { CartaoExemplo } from "@/components/comercial/exemplo";
+import { Titulo } from "@/components/movimento/titulo";
 import { areaAtendida, exemplos, nomeEmpresa, servicos, siteUrl } from "@/lib/comercial";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -47,25 +49,25 @@ export default async function Page({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dados) }} />
       <section className="bg-[#eaf3ed]">
         <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:py-20">
-          <h1 className="max-w-[24ch] text-balance text-4xl font-extrabold leading-[1.1] tracking-[-0.025em] sm:text-5xl">{s.h1}</h1>
-          <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-[#3d5046]">{s.lead}</p>
-          <div className="mt-8"><BotaoWhatsapp mensagem={mensagem}>Chamar no WhatsApp</BotaoWhatsapp></div>
+          <Titulo texto={s.h1} className="max-w-[24ch] text-balance text-4xl font-extrabold leading-[1.1] tracking-[-0.025em] sm:text-5xl" />
+          <p className="entra mt-6 max-w-[60ch] text-lg leading-relaxed text-[#3d5046]">{s.lead}</p>
+          <div style={{ "--i": 1 } as CSSProperties} className="entra mt-8"><BotaoWhatsapp mensagem={mensagem}>Chamar no WhatsApp</BotaoWhatsapp></div>
         </div>
       </section>
 
       <div className="mx-auto max-w-6xl space-y-16 px-5 py-16 sm:px-8 lg:space-y-24 lg:py-24">
         <section className="grid gap-8 md:grid-cols-[1fr_1.4fr]">
-          <h2 className="text-balance text-3xl font-bold tracking-tight">Sinais de que está na hora</h2>
+          <h2 data-revela="" className="text-balance text-3xl font-bold tracking-tight">Sinais de que está na hora</h2>
           <ul className="border-t border-[#d5e0d9]">
-            {s.sinais.map((i) => <li key={i} className="border-b border-[#d5e0d9] py-4 text-lg">{i}</li>)}
+            {s.sinais.map((i) => <li key={i} data-revela="linha" className="border-b border-[#d5e0d9] py-4 text-lg">{i}</li>)}
           </ul>
         </section>
 
         <section>
-          <h2 className="text-3xl font-bold tracking-tight">O que você recebe</h2>
+          <h2 data-revela="" className="text-3xl font-bold tracking-tight">O que você recebe</h2>
           <dl className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2">
             {s.entrega.map((e) => (
-              <div key={e.titulo} className="border-t-2 border-[#0f6b3f] pt-4">
+              <div key={e.titulo} data-revela="linha" className="border-t-2 border-[#0f6b3f] pt-4">
                 <dt className="text-lg font-bold">{e.titulo}</dt>
                 <dd className="mt-1 max-w-[55ch] leading-relaxed text-[#3d5046]">{e.texto}</dd>
               </div>
@@ -75,14 +77,14 @@ export default async function Page({ params }: Props) {
 
         <section className={s.exemplo ? "grid gap-8 md:grid-cols-[1fr_1.4fr]" : "max-w-[70ch]"}>
           <div>
-            <h2 className="text-3xl font-bold tracking-tight">Na prática</h2>
+            <h2 data-revela="" className="text-3xl font-bold tracking-tight">Na prática</h2>
             <p className="mt-4 text-lg leading-relaxed text-[#3d5046]">{s.prova}</p>
           </div>
           {s.exemplo && <CartaoExemplo exemplo={exemplos[s.exemplo]} />}
         </section>
 
         <section>
-          <h2 className="mb-8 text-3xl font-bold tracking-tight">Perguntas comuns</h2>
+          <h2 data-revela="" className="mb-8 text-3xl font-bold tracking-tight">Perguntas comuns</h2>
           <Perguntas itens={s.perguntas} />
         </section>
 

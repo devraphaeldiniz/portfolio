@@ -15,7 +15,7 @@ Site pessoal publicado em **[devraphaeldiniz.com.br](https://www.devraphaeldiniz
 - Next.js 16 (App Router) e React 19
 - TypeScript
 - Tailwind CSS 4
-- Framer Motion
+- React View Transitions e animações em CSS
 - Deploy na Vercel
 
 ## Decisões técnicas

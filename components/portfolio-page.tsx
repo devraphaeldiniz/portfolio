@@ -1,8 +1,6 @@
-"use client";
-
-import React from "react";
+import type { CSSProperties } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { Pagina } from "@/components/movimento/pagina";
 import { ExternalLink, ArrowRight, MessageCircle, FileText, User } from "lucide-react";
 import { projectsData } from "@/lib/projects";
 import AstaCarSpotlight from "@/components/astacar-spotlight";
@@ -43,6 +41,7 @@ export default function PortfolioPage() {
   const whatsappUrl = "https://wa.me/5531971611211?text=Ol%C3%A1%20Raphael,%20vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar!";
 
   return (
+    <Pagina>
     <main className="min-h-screen bg-slate-950 text-slate-100 selection:bg-blue-500 selection:text-white font-sans relative">
       {/* Botão Flutuante do WhatsApp */}
       <a 
@@ -57,9 +56,9 @@ export default function PortfolioPage() {
 
       <div className="fixed inset-0 bg-[linear-gradient(to_right,#1e293b15_1px,transparent_1px),linear-gradient(to_bottom,#1e293b15_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none" />
 
-      <header className="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/80 backdrop-blur">
+      <header className="topo sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/80 backdrop-blur">
         <nav aria-label="Navegação principal" className="max-w-6xl mx-auto flex items-center justify-between gap-4 px-6 py-3">
-          <Link href="/" className="font-semibold tracking-tight text-white">Raphael Diniz</Link>
+          <Link href="/" transitionTypes={["cortina"]} className="font-semibold tracking-tight text-white">Raphael Diniz</Link>
           <div className="flex items-center gap-4 sm:gap-6 text-sm text-slate-300">
             <a href="#astacar" className="hidden sm:inline hover:text-white transition-colors">AstaCar</a>
             <a href="#projetos" className="hover:text-white transition-colors">Projetos</a>
@@ -75,48 +74,38 @@ export default function PortfolioPage() {
         <section id="inicio" className="scroll-mt-20 pb-20 border-b border-slate-800">
           <div className="flex flex-col-reverse gap-10 md:flex-row md:items-center md:justify-between">
           <div className="space-y-6">
-          <motion.div 
-            initial={{ y: 20 }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-sm font-medium"
+          <div 
+            style={{ "--i": 0 } as CSSProperties}
+            className="entra inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-sm font-medium"
           >
             <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
             Disponível para novas oportunidades
-          </motion.div>
-          <motion.a
+          </div>
+          <Link
             href="/projetos/gestao-compras-cotacoes"
-            initial={{ y: 20 }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.5, delay: 0.05 }}
-            className="ml-2 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-400/10 border border-cyan-400/30 text-cyan-300 text-sm font-medium hover:bg-cyan-400/20 transition-colors"
+            style={{ "--i": 1 } as CSSProperties}
+            className="entra ml-2 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-400/10 border border-cyan-400/30 text-cyan-300 text-sm font-medium hover:bg-cyan-400/20 transition-colors"
           >
             Novo: Gestão de Compras em Java e Spring Boot <ArrowRight className="w-3.5 h-3.5" />
-          </motion.a>
+          </Link>
 
-          <motion.h1 
-            initial={{ y: 20 }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight"
+          <h1 
+            style={{ "--i": 2 } as CSSProperties}
+            className="entra text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight"
           >
             Raphael Diniz
-          </motion.h1>
+          </h1>
 
-          <motion.p 
-            initial={{ y: 20 }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-lg sm:text-2xl text-slate-300 max-w-3xl leading-relaxed"
+          <p 
+            style={{ "--i": 3 } as CSSProperties}
+            className="entra text-lg sm:text-2xl text-slate-300 max-w-3xl leading-relaxed"
           >
             <span className="text-white font-medium">Desenvolvedor Backend/Fullstack Júnior</span> focado em Node.js, TypeScript, Java (Spring Boot) e PostgreSQL. Construo do banco ao deploy: o AstaCar, meu projeto de locadora de carros, está no ar, com Mercado Pago em modo de teste e 105 testes de unidade.
-          </motion.p>
+          </p>
 
-          <motion.div 
-            initial={{ y: 20 }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="flex flex-wrap gap-4 pt-4"
+          <div 
+            style={{ "--i": 4 } as CSSProperties}
+            className="entra flex flex-wrap gap-4 pt-4"
           >
             <a 
               href={whatsappUrl} 
@@ -149,7 +138,7 @@ export default function PortfolioPage() {
             >
               <GithubIcon className="w-4 h-4" /> GitHub
             </a>
-          </motion.div>
+          </div>
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -157,7 +146,7 @@ export default function PortfolioPage() {
             alt="Foto de Raphael Diniz"
             width={224}
             height={224}
-            className="h-24 w-24 md:h-56 md:w-56 shrink-0 rounded-full border-2 border-slate-800 object-cover shadow-2xl shadow-blue-900/30"
+            className="entra h-24 w-24 md:h-56 md:w-56 shrink-0 rounded-full border-2 border-slate-800 object-cover shadow-2xl shadow-blue-900/30"
           />
           </div>
         </section>
@@ -167,13 +156,15 @@ export default function PortfolioPage() {
 
         {/* Tecnologias */}
         <section className="py-16 border-b border-slate-800">
-          <h2 className="text-sm font-semibold tracking-wider text-slate-400 uppercase mb-8">
+          <h2 data-revela="" className="text-sm font-semibold tracking-wider text-slate-400 uppercase mb-8">
             Domínio Técnico & Tecnologias
           </h2>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             {skills.map((skill, index) => (
               <div 
                 key={index} 
+                data-revela=""
+                style={{ "--i": index % 4 } as CSSProperties}
                 className="p-4 rounded-xl bg-slate-900/50 border border-slate-800/80 hover:border-slate-700 transition-colors"
               >
                 <div className="text-xs text-blue-400 font-medium mb-1">{skill.category}</div>
@@ -187,18 +178,16 @@ export default function PortfolioPage() {
         <section id="projetos" className="scroll-mt-20 py-20 space-y-12 border-b border-slate-800">
           <div>
             <span className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-400">Projetos</span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-2">O que eu construí</h2>
+            <h2 data-revela="" className="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-2">O que eu construí</h2>
             <p className="text-slate-300 text-base mt-2 max-w-2xl">Projetos autorais, desafios técnicos de vagas e estudos. Todos têm o código aberto no GitHub, e o AstaCar, o Gestão de Compras e o Nexus Shop têm demonstração no ar.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {featuredProjects.map((proj, idx) => (
-              <motion.div 
+              <div
                 key={proj.slug}
-                initial={{ y: 12 }}
-                whileInView={{ y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.35, delay: idx * 0.05 }}
+                data-revela=""
+                style={{ "--i": idx } as CSSProperties}
                 className="relative flex flex-col justify-between p-6 sm:p-8 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-blue-500/50 hover:bg-slate-900/90 transition-all group shadow-sm hover:shadow-lg hover:shadow-blue-500/5 focus-within:ring-2 focus-within:ring-blue-500"
               >
                 <div className="space-y-4">
@@ -254,7 +243,7 @@ export default function PortfolioPage() {
                     </a>
                   )}
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
 
@@ -265,8 +254,8 @@ export default function PortfolioPage() {
                 <p className="text-sm text-slate-300 mt-1">Explore também os demais repositórios e estudos de caso.</p>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {otherProjects.map((project) => (
-                  <Link key={project.slug} href={`/projetos/${project.slug}`} className="group rounded-xl border border-slate-800 bg-slate-900/40 p-5 transition-all hover:-translate-y-1 hover:border-blue-500/50 hover:bg-slate-900/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
+                {otherProjects.map((project, i) => (
+                  <Link key={project.slug} data-revela="" style={{ "--i": i % 3 } as CSSProperties} href={`/projetos/${project.slug}`} className="group rounded-xl border border-slate-800 bg-slate-900/40 p-5 transition-all hover:-translate-y-1 hover:border-blue-500/50 hover:bg-slate-900/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
                     <span className="text-xs uppercase tracking-wider text-blue-400">{project.category}</span>
                     <h3 className="mt-2 font-semibold text-white group-hover:text-blue-400">{project.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-slate-300">{project.shortDescription}</p>
@@ -280,7 +269,7 @@ export default function PortfolioPage() {
 
         {/* Experiência e atuação */}
          <section id="experiencia" className="scroll-mt-20 py-20 space-y-10 border-b border-slate-800">
-           <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Experiência</h2>
+           <h2 data-revela="" className="text-2xl sm:text-3xl font-bold text-white tracking-tight">Experiência</h2>
            <p className="text-slate-300 leading-relaxed max-w-3xl">Comecei do lado da operação, automatizei o meu próprio trabalho e hoje construo projetos próprios e atendo clientes como freelancer. A trajetória completa está no LinkedIn.</p>
            <div className="grid gap-4 md:grid-cols-2">
              {[
@@ -288,8 +277,8 @@ export default function PortfolioPage() {
                ["2026 · atual", "AstaCar · Projeto autoral", "Plataforma de aluguel de carros no ar na Vercel: Mercado Pago em modo de teste, Hasura, prevenção de overbooking no PostgreSQL e 105 testes de unidade."],
                ["2022 a 2026", "Comprador · Rodoagro", "Único comprador da empresa. Automatizei o fluxo de cotações em JavaScript, integrado à API do ERP Omie, e reduzi em até 25% o custo de algumas máquinas."],
                ["2020 a 2022", "Coordenador de logística · JM Gestão de Transportes", "Liderança operacional em um dos maiores hubs do Mercado Livre, com foco em prazos, SLAs e eliminação de gargalos."],
-             ].map(([period, title, text]) => (
-               <article key={title} className="rounded-xl border border-slate-800 bg-slate-900/50 p-5"><span className="text-xs font-semibold uppercase tracking-wider text-blue-400">{period}</span><h3 className="mt-2 font-semibold text-white">{title}</h3><p className="mt-2 text-sm leading-relaxed text-slate-300">{text}</p></article>
+             ].map(([period, title, text], i) => (
+               <article key={title} data-revela="" style={{ "--i": i % 2 } as CSSProperties} className="rounded-xl border border-slate-800 bg-slate-900/50 p-5"><span className="text-xs font-semibold uppercase tracking-wider text-blue-400">{period}</span><h3 className="mt-2 font-semibold text-white">{title}</h3><p className="mt-2 text-sm leading-relaxed text-slate-300">{text}</p></article>
              ))}
            </div>
          </section>
@@ -299,10 +288,10 @@ export default function PortfolioPage() {
           <div className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-blue-400">
             <User className="w-4 h-4" /> Sobre Mim
           </div>
-          <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+          <h2 data-revela="" className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
             Do chão da operação para o código
           </h2>
-          <div className="space-y-4 text-slate-300 text-base leading-relaxed max-w-4xl">
+          <div data-revela="" className="space-y-4 text-slate-300 text-base leading-relaxed max-w-4xl">
             <p>
               Antes do código, eu trabalhava com compras e logística. Foi automatizando o meu próprio trabalho, uma rotina de cotações integrada ao ERP, que descobri que queria construir software. Essa origem me deixou pragmático: sistema bom resolve um gargalo real e não corrompe dado.
             </p>
@@ -333,5 +322,6 @@ export default function PortfolioPage() {
         </footer>
       </div>
     </main>
+    </Pagina>
   );
 }
