@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { cidades, email, servicos, whatsapp } from "@/lib/comercial";
+import { cidades, email, nomeEmpresa, servicos, whatsapp } from "@/lib/comercial";
 
 export function BotaoWhatsapp({ mensagem, children, claro = false }: { mensagem: string; children: ReactNode; claro?: boolean }) {
   return (
@@ -27,7 +27,9 @@ export function Estrutura({ children, mensagem }: { children: ReactNode; mensage
       </a>
       <header className="sticky top-0 z-40 border-b border-[#d5e0d9] bg-white">
         <nav aria-label="Navegação principal" className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-2 sm:px-8">
-          <Link href="/" className="py-2 text-lg font-bold tracking-tight">Raphael Diniz</Link>
+          <Link href="/" className="py-1 text-lg font-bold leading-tight tracking-tight">
+            Raphael Diniz <span className="block min-[360px]:whitespace-nowrap text-[0.7rem] font-medium tracking-normal text-[#3d5046]">Consultoria de Software</span>
+          </Link>
           <div className="flex items-center gap-5 text-[0.95rem] text-[#3d5046]">
             <Link href="/#servicos" className={`${linkMenu} hidden md:inline`}>Serviços</Link>
             <Link href="/#exemplos" className={`${linkMenu} hidden md:inline`}>Exemplos</Link>
@@ -76,7 +78,7 @@ export function Estrutura({ children, mensagem }: { children: ReactNode; mensage
             </ul>
           </div>
           <div>
-            <p className="font-semibold text-white">Raphael Diniz</p>
+            <p className="font-semibold text-white">{nomeEmpresa}</p>
             <ul className="mt-2">
               <li><Link href="/portfolio" className="inline-block py-1.5 hover:text-white">Portfólio e currículo</Link></li>
               <li><a href="https://linkedin.com/in/devraphaeldiniz" target="_blank" rel="noreferrer" className="inline-block py-1.5 hover:text-white">LinkedIn</a></li>

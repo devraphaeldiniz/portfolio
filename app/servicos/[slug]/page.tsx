@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BotaoWhatsapp, Estrutura, Perguntas } from "@/components/comercial/estrutura";
 import { CartaoExemplo } from "@/components/comercial/exemplo";
-import { cidades, exemplos, servicos, siteUrl } from "@/lib/comercial";
+import { cidades, exemplos, nomeEmpresa, servicos, siteUrl } from "@/lib/comercial";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: s.titulo,
     description: s.descricao,
     alternates: { canonical: url },
-    openGraph: { type: "website", locale: "pt_BR", siteName: "Raphael Diniz", title: s.titulo, description: s.descricao, url, images: ["/opengraph-image"] },
+    openGraph: { type: "website", locale: "pt_BR", siteName: nomeEmpresa, title: s.titulo, description: s.descricao, url, images: ["/opengraph-image"] },
   };
 }
 

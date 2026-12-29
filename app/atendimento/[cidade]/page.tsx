@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BotaoWhatsapp, Estrutura } from "@/components/comercial/estrutura";
-import { cidades, servicos, siteUrl } from "@/lib/comercial";
+import { cidades, nomeEmpresa, servicos, siteUrl } from "@/lib/comercial";
 
 type Props = { params: Promise<{ cidade: string }> };
 
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: c.titulo,
     description: c.descricao,
     alternates: { canonical: url },
-    openGraph: { type: "website", locale: "pt_BR", siteName: "Raphael Diniz", title: c.titulo, description: c.descricao, url, images: ["/opengraph-image"] },
+    openGraph: { type: "website", locale: "pt_BR", siteName: nomeEmpresa, title: c.titulo, description: c.descricao, url, images: ["/opengraph-image"] },
   };
 }
 
